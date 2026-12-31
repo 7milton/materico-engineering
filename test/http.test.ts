@@ -27,7 +27,8 @@ test("the teaching page works with inline assets and no remote scripts", async (
   assert.equal(response.status, 200);
   assert.match(response.headers.get("content-type") ?? "", /^text\/html/);
   const html = await response.text();
-  assert.match(html, /Is this translation still current/);
+  assert.match(html, /Catalog translations/);
+  assert.match(html, /<img src="data:image\/webp;base64,UklGR/);
   assert.doesNotMatch(html, /\{\{[A-Z]+\}\}|<script[^>]+src=/);
   assert.ok(!html.includes("Fictional tasting session"));
 });

@@ -8,7 +8,7 @@ function asset(name: string): string {
 export function demoPage(): string {
   const values: Record<string, string> = {
     STYLE: asset("style.css"),
-    PACK: asset("pack.svg"),
+    PHOTO: readFileSync(new URL("../web/mate.webp", import.meta.url)).toString("base64"),
     SCENARIOS: JSON.stringify(allScenarios()).replaceAll("<", "\\u003c"),
     SCRIPT: asset("app.js"),
   };

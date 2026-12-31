@@ -8,10 +8,10 @@ const explanations: Record<Decision, string> = {
   hidden: "This locale is hidden. Readers see the English source even if the translation is current.",
   missing: "No translation exists for this language. The card uses English.",
   unlinked: "The translation has no source key. This example falls back to English.",
-  stale: "The English notes changed after translation. The old approval still exists, but readers get the new English text.",
-  draft: "The translation matches the current source, but it is still a draft. The card stays in English.",
+  stale: "The editor changed the tasting notes after approval. Readers see the updated English copy.",
+  draft: "The updated translation is still a draft. Readers see the English text.",
   prefilled: "A current prefill is eligible under this policy. The example uses fixed text and runs no AI service.",
-  approved: "The translation matches the current source and is approved for this published locale.",
+  approved: "Readers see the approved translation of the current tasting notes.",
 };
 
 export function bytes(value: unknown): number {

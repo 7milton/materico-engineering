@@ -1,138 +1,108 @@
 * { box-sizing: border-box }
 :root {
-  color: #1b382e;
-  background: #f8f6ef;
-  --ink: #153e30;
-  --button: #174e38;
-  --muted: #596961;
-  --border: #d7ddce;
-  --cream: #fcfbf6;
-  --orange: #a14818;
+  --ink: #202120;
+  --secondary: #606460;
+  --rule: #e2e4e0;
+  color: var(--ink);
+  background: #fff;
   font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 body, h1, h2, p, ul { margin: 0 }
-h1, h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 500; line-height: 1.1; color: var(--ink) }
-a, summary, select, button, input, .control label { cursor: pointer }
-a, summary, button { color: var(--button); font-size: 14px; font-weight: 580 }
-a { text-decoration: none }
-a:hover { text-decoration: underline }
-button, select { font-family: inherit }
-button { border: 0; background: transparent; padding: 0 }
-:focus-visible { outline: 3px solid #c76831; outline-offset: 3px }
-.frame { max-width: 1120px; width: 92%; margin: auto }
-.bar, .brand, .intro, nav, nav button, .decision-header, .entry-top, .control,
-.face, .contract-header, footer, .control label {
-  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+h1, h2 { font-weight: 580; line-height: 1.2; text-wrap: balance }
+h1 { font-size: 32px; letter-spacing: -1.15px }
+h2 { font-size: 23px; letter-spacing: -.65px }
+a, button, select, input, summary, .control label { cursor: pointer }
+a, button, select { font: inherit; color: inherit }
+a, #reset { color: var(--secondary); text-decoration: none }
+a:hover, #reset:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px }
+button { padding: 0; border: 0; background: transparent }
+input { width: 16px; height: 16px; margin: 0; accent-color: var(--ink) }
+select { padding: 7px 28px 7px 10px; font-size: 14px; color: var(--ink); border: 1px solid #cfd1ce; border-radius: 5px; background: white }
+:focus-visible { outline: 2px solid #516b87; outline-offset: 4px }
+.frame { width: min(91%, 980px); margin-inline: auto }
+.row, .picker, nav, .control label, summary { display: flex; align-items: center; gap: 12px }
+.row { justify-content: space-between }
+header { border-bottom: 1px solid var(--rule) }
+header .row { height: 60px; font-size: 14px }
+.brand { font-size: 17px; font-weight: 640; letter-spacing: -.5px }
+.brand span { margin-left: 5px; color: var(--secondary); font-weight: 400; font-size: 15px; letter-spacing: -.2px }
+.heading { margin: 43px 0 16px }
+.picker, #actual, #badge, #key-tip, .control, footer, details { font-size: 14px }
+.picker, #actual, #key-tip, footer, details p, #size, code { color: var(--secondary) }
+nav { gap: clamp(18px, 3.4vw, 37px); font-size: 15px; border-bottom: 1px solid var(--rule) }
+nav button { padding: 14px 0; margin-bottom: -1px; border-bottom: 2px solid transparent; color: var(--secondary) }
+nav button:hover { color: var(--ink); border-color: #bec2be }
+nav button[aria-pressed=true] { border-color: var(--ink); color: var(--ink); font-weight: 550 }
+.playground {
+  display: grid;
+  grid-template-columns: minmax(0, .62fr) minmax(0, 1fr);
+  column-gap: clamp(42px, 7vw, 86px);
+  padding-block: 36px;
 }
-.bar { height: 80px; border-bottom: 1px solid var(--border) }
-.brand { font: bold 24px/1.2 Georgia, serif; letter-spacing: -.9px; gap: 10px }
-.brand span { font: 480 15px/1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; letter-spacing: 0; color: var(--muted); padding-left: 13px; border-left: 1px solid #aeb8a9; margin-left: 4px }
-.intro { margin: 38px 0 27px; align-items: end }
-.eyebrow, .face, code, .size { font: 12px/1.3 ui-monospace, Menlo, monospace }
-.eyebrow, .face { text-transform: uppercase; letter-spacing: 1.3px; font-weight: 600 }
-.intro .eyebrow { color: var(--orange) }
-h1 { margin: 9px 0 8px; font-size: clamp(36px,4.2vw,57px); letter-spacing: -2.1px }
-.intro p:last-child, #reason, .caption, footer { color: var(--muted) }
-.intro p:last-child { font-size: 17px }
-.picker { font-size: 13px; font-weight: 560; min-width: 170px }
-select { display: block; width: 100%; margin-top: 6px; background: white; border: 1px solid #adbbaa; color: inherit; border-radius: 9px; font-size: 16px; padding: 11px 15px }
-nav { gap: 6px; border: 1px solid var(--border); background: #efefe6; padding: 6px; border-radius: 14px }
-nav button { border-radius: 9px; justify-content: center; flex: 1; padding: 13px 10px; white-space: nowrap; gap: 10px }
-nav span { font: 12px ui-monospace, Menlo, monospace; color: #647367 }
-nav button:hover { background: #e2e8dd }
-nav button[aria-pressed=true] { color: white; background: var(--button) }
-nav button[aria-pressed=true] span { color: #d0e7ae }
-.playground { margin: 20px 0; display: grid; grid-template-columns: minmax(0, .87fr) minmax(0,1.13fr); gap: 20px }
-.product, .inspector, .contract { border: 1px solid var(--border); border-radius: 19px; background: white; overflow: hidden }
-.product { display: flex; flex-direction: column }
-.preview { position: relative; display: grid; place-items: center; background: #e4e6cc; flex: 1; min-height: 264px; padding: 16px 0 0 }
-.face { position: absolute; top: 19px; left: 22px; right: 22px; font-size: 11px; letter-spacing: .9px }
-.face strong { font: 560 13px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; letter-spacing: normal; text-transform: none; background: #fcfbf4; padding: 5px 10px; border-radius: 24px }
-.pack { display: block; width: 96%; max-width: 495px; height: auto }
-.info { padding: 22px 27px 25px }
-.info .eyebrow { font-size: 11px; color: var(--muted) }
-.info h2 { margin: 7px 0 3px; font-size: 37px; letter-spacing: -1.3px }
-.style { font-size: 16px; color: var(--muted) }
-ul { padding: 0; margin-top: 16px; list-style: none; display: flex; gap: 7px; flex-wrap: wrap }
-li { font-size: 13px; font-weight: 540; padding: 5px 12px; color: #315637; background: #eef1dc; border-radius: 20px }
-.inspector { display: flex; flex-direction: column; padding: 25px 30px }
-.inspector h2 { font-size: 36px; letter-spacing: -1.25px; margin: 16px 0 9px }
-#badge { font-weight: 610; font-size: 13px; color: #195741; background: #dff3df; padding: 5px 12px; border-radius: 25px; text-transform: capitalize }
-#badge.fallback { color: #8d3710; background: #ffe8d1 }
-#badge::before { content: ""; height: 7px; width: 7px; margin-right: 7px; border-radius: 50%; display: inline-block; vertical-align: 1px; background: currentColor }
-#reason { min-height: 48px; max-width: 54ch; line-height: 1.5; text-wrap: pretty }
-.records { margin-top: 19px; background: var(--cream); border: 1px solid #e1e3d8; border-radius: 11px }
-.entry { padding: 14px 18px }
-.entry + .entry { border-top: 1px solid #e1e3d8 }
-.entry-top { font-size: 14px }
-.entry-top strong { font-weight: 600 }
-code { padding: 3px 7px; background: #e7ebdf; border-radius: 4px; color: #415445 }
-.entry p { margin-top: 5px; font-size: 15px; color: #384b42 }
-.key-tip { margin: 11px 0 21px; font-size: 13px; color: var(--muted) }
-.control { border-top: 1px solid var(--border); padding-top: 17px; margin-top: auto; font-size: 14px; flex-wrap: wrap }
+.product img { display: block; width: 100%; aspect-ratio: 1.17; height: auto; object-fit: cover; background: #e8e8e7; border-radius: 4px }
+.info { padding-top: 18px }
+.info h2 { font-size: 21px }
+#style { margin-top: 6px; font-size: 15px }
+ul { padding: 0; list-style: none; font-size: 14px; color: var(--secondary) }
+li { display: inline }
+li + li::before { content: " · "; padding-inline: 1px }
+.inspector { display: flex; flex-direction: column; padding: 4px 0 }
+#badge { text-transform: capitalize; color: #485e50; white-space: nowrap }
+#badge.fallback { color: #8d521b }
+#badge::before { display: inline-block; content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; margin: 0 7px 2px 0 }
+#reason { margin-top: 10px; color: #4b4d4a; text-wrap: pretty; min-height: 3em }
+.records { margin-top: 23px; border-top: 1px solid var(--rule) }
+.entry { padding: 17px 0; border-bottom: 1px solid var(--rule) }
+.entry strong { font-size: 14px; font-weight: 550 }
+code, pre { font: 13px/1.5 ui-monospace, Menlo, Consolas, monospace }
+.entry p { margin-top: 4px; font-size: 17px; letter-spacing: -.25px }
+#key-tip { margin: 12px 0 22px }
+.control { margin-top: auto; flex-wrap: wrap }
 .control label { gap: 8px }
-input { accent-color: var(--button); width: 18px; height: 18px; margin: 0 }
-.control button { text-decoration: underline; text-underline-offset: 4px; font-weight: 500; font-size: 13px }
-.contract { padding: 22px 28px }
-.contract h2 { font-size: 27px; margin-top: 5px; letter-spacing: -.6px }
-.contract .eyebrow { font-size: 11px; color: var(--muted) }
-.size { font-size: 14px; background: #edf1e9; padding: 10px 15px; border-radius: 9px }
-details { margin-top: 15px }
-pre { color: white; background: var(--ink); padding: 20px; font: 14px/1.5 ui-monospace, Menlo, monospace; border-radius: 9px; overflow-wrap: anywhere; white-space: pre-wrap }
-.caption { margin-top: 8px; font-size: 13px }
-footer { padding: 23px 0 40px; font-size: 13px }
-footer a { font-size: 13px }
-@media (max-width: 955px) {
-  .playground { grid-template-columns: minmax(0,.84fr) minmax(0,1.16fr); gap: 13px }
-  .inspector { padding: 21px }
-  .inspector h2 { font-size: 30px }
-  nav button { gap: 6px }
-  .face { left: 14px; right: 14px; top: 15px }
-  .info { padding: 20px }
-  .pack { width: 110% }
-  .preview { overflow: hidden }
+details { border-block: 1px solid var(--rule); padding: 18px 0 }
+summary { list-style: none; font-weight: 550 }
+summary::-webkit-details-marker { display: none }
+summary::before { content: ""; width: 6px; height: 6px; border: solid var(--ink); border-width: 1.5px 1.5px 0 0; transform: rotate(45deg); margin: 0 2px }
+details[open] summary::before { transform: rotate(135deg) }
+#size { margin-left: auto; font-size: 13px; font-weight: 400; font-variant-numeric: tabular-nums }
+pre { background: #f7f7f6; padding: 20px; white-space: pre-wrap; overflow-wrap: anywhere }
+details p { margin-top: 8px }
+footer { padding: 22px 0 36px }
+@media (max-width: 840px) {
+  .playground { grid-template-columns: minmax(0,.69fr) minmax(0,1fr); gap: 30px }
+  .product img { aspect-ratio: 1 }
+  .entry { padding: 13px 0 }
 }
-@media (max-width: 800px) {
-  .bar { height: 64px }
-  .brand { font-size: 21px }
-  .brand span { display: none }
-  header a { font-size: 13px }
-  .intro { flex-direction: column; align-items: start; gap: 17px; margin: 26px 0 16px }
-  .intro p:last-child { font-size: 16px }
-  h1 { font-size: 38px; letter-spacing: -1.55px; text-wrap: balance }
-  .picker { display: flex; justify-content: space-between; align-items: center; width: 100%; font-size: 14px }
-  select { width: 45%; margin-top: 0; padding: 8px 10px }
-  nav { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: 5px }
-  nav button { font-size: 13px; padding: 11px 6px; grid-column: span 2 }
-  nav button:nth-child(-n+2) { grid-column: span 3 }
-  nav span { display: none }
-  .playground { grid-template-columns: minmax(0,1fr); margin: 14px 0 }
-  .product { flex-direction: row }
-  .preview { min-height: 205px; width: 42%; flex: unset; flex-shrink: 0 }
-  .face { justify-content: center; font-size: 0; gap: 0; top: 12px }
-  .face span { display: none }
-  .face strong { font-size: 12px; padding: 4px 10px }
-  .pack { width: 144%; margin-top: 14px; max-width: 380px }
-  .info { align-self: center; padding: 18px 16px }
-  .info .eyebrow { font-size: 10px; letter-spacing: .9px }
-  .info h2 { font-size: 29px }
-  .style { font-size: 14px }
-  ul { margin-top: 10px; gap: 5px }
-  li { font-size: 12px; padding: 4px 9px }
-  .inspector { padding: 18px }
+@media (max-width: 680px) {
+  h1 { font-size: 28px }
+  header .row { height: 52px }
+  .brand { font-size: 16px }
+  .brand span { font-size: 14px }
+  .heading { flex-direction: column; align-items: start; margin: 26px 0 7px; gap: 17px }
+  .picker { width: 100%; justify-content: space-between }
+  select { font-size: 16px; min-width: 118px; padding: 6px 9px }
+  nav { gap: 4px; justify-content: space-between; font-size: clamp(12px, 3.2vw, 14px) }
+  nav button { padding: 14px 0; white-space: nowrap }
+  .playground { display: block; padding-block: 24px }
+  .product { display: flex; align-items: center; gap: 18px }
+  .product img { width: min(32%, 150px); flex-shrink: 0 }
+  .info { padding: 0 }
+  .info .row { gap: 8px; flex-wrap: wrap; justify-content: flex-start }
+  #actual, #style, ul { font-size: 13px }
+  #style { margin-top: 4px }
+  .inspector { padding: 0; margin-top: 30px }
+  .inspector h2 { font-size: 21px }
   #reason { min-height: 0; font-size: 15px }
-  .entry { padding: 12px }
-  .entry-top { gap: 6px; flex-wrap: wrap }
-  .contract { padding: 18px }
-  .contract-header, footer { flex-direction: column; align-items: start }
-  .size { font-size: 13px }
-  footer { padding-bottom: 25px }
+  .records { margin-top: 18px }
+  .entry p { font-size: 16px }
+  .control, #key-tip, #badge, footer { font-size: 13px }
+  #size { font-size: 12px }
+  footer { flex-wrap: wrap; gap: 4px }
 }
-@media (max-width: 360px) {
-  .brand { font-size: 19px; gap: 5px }
-  .brand svg { width: 25px }
-  .bar a { font-size: 12px }
-  nav button { font-size: 12px; padding: 9px 1px }
-  .control { font-size: 13px }
-  .inspector h2 { font-size: 28px }
+@media (max-width: 385px) {
+  .brand span { display: none }
+  nav { display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap: 0 6px; font-size: 13px }
+  nav button { grid-column: span 2; padding: 10px 0 }
+  nav button:nth-child(-n+2) { grid-column: span 3 }
+  summary { flex-wrap: wrap; gap: 8px }
 }

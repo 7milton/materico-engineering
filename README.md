@@ -1,10 +1,10 @@
-# MateRico engineering · Keeping translations current
+# MateRico engineering
 
-[MateRico](https://thematerico.com/) is a yerba mate encyclopedia. An editor corrects a tasting note from *green apple* to *toasted grain*. The Polish translation still says *zielone jabłko*. Its approval is valid for an older version of the description. **Which text should the reader see?**
+[MateRico](https://thematerico.com/) is a yerba mate encyclopedia. An editor changes a tasting note from *green apple* to *toasted grain*. The approved Polish translation still says *zielone jabłko*.
 
-This case study follows that decision from the catalog API to a product card. The [interactive example](#run-the-example) uses a fictional blend and independent TypeScript code. The product source, database and editorial tools remain private.
+The catalog API checks which version the translator used. If the source has changed, readers see the updated English text. [Try the example](#run-the-example) with a fictional blend and a standalone TypeScript implementation.
 
-![A Polish reader sees the current English tasting notes when the saved translation refers to a previous version](docs/interactive-demo.png)
+![MateRico shows English tasting notes because the approved Polish translation refers to an earlier version.](docs/interactive-demo.png)
 
 ## Run the example
 
@@ -23,7 +23,7 @@ Open [the local demo](http://127.0.0.1:4173). Choose **Published**, then **Sourc
 
 ![MateRico architecture from editorial writes to a public response for web and mobile](docs/architecture.svg)
 
-The public Next.js catalog and Expo app consume typed API responses. The protected backoffice has different data needs. The NestJS API owns filtering, ordering, pagination and the shape of the response. A catalog projection carries the fields needed for browsing. The API resolves eligible translations for the requested page before returning a compact card.
+The public Next.js catalog and Expo app share an OpenAPI contract. The protected backoffice has different data needs. The NestJS API owns filtering, ordering, pagination and the shape of the response. A catalog projection carries the fields needed for browsing. The API resolves eligible translations for the requested page before returning a compact card.
 
 Keeping that decision in one place prevents web and mobile clients from implementing different fallback rules. A projection also adds work on writes. When the source changes, the read model must be kept in sync.
 
@@ -32,7 +32,7 @@ Keeping that decision in one place prevents web and mobile clients from implemen
 
 [![A public MateRico search filtered by country, with product cards and facets](docs/public-catalog.png)](https://thematerico.com/encyclopedia/products?originCountries=Argentina)
 
-The screenshot shows the public catalog. The example above focuses on one decision behind a card.
+The screenshot shows the public catalog. The example uses its own data and code. The product source and editorial tools remain private.
 
 </details>
 
@@ -48,7 +48,7 @@ A source key identifies the content used for translation. The example computes i
 
 A published locale may use a current approved translation or a current AI prefill. The prefill step here uses fixed text. Drafts, hidden locales and stale translations fall back to English. This small example also falls back when a source key is missing. The product has a broader content model and additional compatibility rules.
 
-The diagram abbreviates the keys. [The policy](src/catalog.ts) compares the full values. A matching key says nothing about linguistic quality.
+The diagram shows the first eight characters of each key. [The policy](src/catalog.ts) compares the full values. A matching key says nothing about linguistic quality.
 
 ## What crosses the API boundary
 

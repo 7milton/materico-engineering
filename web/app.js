@@ -42,7 +42,7 @@ function render() {
   const fallback = locale !== card.locale;
   element("badge").textContent = decision;
   element("badge").classList.toggle("fallback", fallback);
-  element("title").textContent = fallback ? "Fall back to English" : `Serve ${names[card.locale]}`;
+  element("title").textContent = fallback ? "English fallback" : `Showing ${names[card.locale]}`;
   element("reason").textContent = selected.explanation;
   element("source-key").textContent = sourceKey;
   element("source-notes").textContent = selected.source.notes.join(" · ");
@@ -50,10 +50,10 @@ function render() {
     ? `${names[locale]} · ${selected.translationState}` : "Original language";
   element("translation-key").textContent = translationKey ?? "—";
   element("translation-notes").lang = locale;
-  element("translation-notes").textContent = selected.translation?.notes.join(" · ") ?? "No translation needed";
+  element("translation-notes").textContent = selected.translation?.notes.join(" · ") ?? "Uses the English source";
   element("key-tip").textContent = !translationKey ? "Only the source key applies." :
-    selected.matchesSource ? "Matching source keys. Publication rules still apply." :
-    "Different source keys. The saved translation refers to an earlier version.";
+    selected.matchesSource ? "Both source keys match." :
+    "The source keys differ.";
   element("size").textContent = `${selected.recordBytes} B record → ${selected.cardBytes} B card`;
   element("payload").textContent = JSON.stringify(card, null, 2);
   if (location.protocol === "http:") {
