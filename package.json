@@ -1,0 +1,20 @@
+{
+  "name": "materico-engineering",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A working example of how a multilingual catalog handles stale translations.",
+  "type": "module",
+  "engines": { "node": ">=24.12.0" },
+  "scripts": {
+    "start": "node src/start.ts",
+    "export": "node src/export.ts",
+    "measure": "node src/measure.ts",
+    "test": "node --test test/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run typecheck && npm test && npm run export"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "typescript": "7.1.2"
+  }
+}

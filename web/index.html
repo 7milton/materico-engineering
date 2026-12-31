@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+  <title>MateRico · Translation freshness</title>
+  <link rel="icon" href="data:,">
+  <style>{{STYLE}}</style>
+</head>
+<body>
+  <header class="frame bar">
+    <div class="brand">
+      <svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32">
+        <circle cx="16" cy="16" r="16" fill="#164b38"/>
+        <path d="M8 21Q7 7 24 7Q25 23 11 23L21 10Z" fill="#f3f0dd"/>
+        <path d="M8 25Q15 16 21 12" fill="none" stroke="#f3f0dd" stroke-width="1.5"/>
+      </svg>
+      MateRico <span>Engineering</span>
+    </div>
+    <a href="https://thematerico.com/encyclopedia/products" target="_blank" rel="noopener noreferrer">Public catalog ↗</a>
+  </header>
+  <main class="frame">
+    <section class="intro">
+      <div>
+        <p class="eyebrow">Catalog design &nbsp; / &nbsp; Localization</p>
+        <h1>Is this translation still current?</h1>
+        <p>Follow one tasting note from the editor’s desk to a reader’s screen.</p>
+      </div>
+      <label class="picker">Reader language
+        <select id="language">
+          <option value="pl">Polish</option>
+          <option value="es">Spanish</option>
+          <option value="en">English</option>
+        </select>
+      </label>
+    </section>
+    <noscript>Enable JavaScript to inspect the five translation states.</noscript>
+    <nav aria-label="Choose an editorial stage">
+      <button data-stage="current" aria-pressed="false"><span>01</span> Published</button>
+      <button data-stage="edited" aria-pressed="true"><span>02</span> Source edited</button>
+      <button data-stage="draft" aria-pressed="false"><span>03</span> New draft</button>
+      <button data-stage="prefilled" aria-pressed="false"><span>04</span> AI prefill</button>
+      <button data-stage="approved" aria-pressed="false"><span>05</span> Approved</button>
+    </nav>
+    <div class="playground">
+      <section class="product" aria-label="Reader preview">
+        <div class="preview">
+          <div class="face"><span>Reader preview</span><strong id="actual"></strong></div>
+          {{PACK}}
+        </div>
+        <div class="info">
+          <p class="eyebrow">Yerba mate &nbsp; / &nbsp; Fictional blend</p>
+          <h2 id="name"></h2>
+          <p class="style" id="style"></p>
+          <ul id="notes" aria-label="Tasting notes"></ul>
+        </div>
+      </section>
+      <section class="inspector" aria-label="How the API chooses the copy">
+        <div class="decision-header">
+          <p class="eyebrow">API decision</p><span id="badge"></span>
+        </div>
+        <div aria-live="polite" aria-atomic="true">
+          <h2 id="title"></h2>
+          <p id="reason"></p>
+        </div>
+        <div class="records">
+          <div class="entry">
+            <div class="entry-top"><strong>English source</strong><code id="source-key"></code></div>
+            <p id="source-notes"></p>
+          </div>
+          <div class="entry">
+            <div class="entry-top"><strong id="translation-label"></strong><code id="translation-key"></code></div>
+            <p id="translation-notes"></p>
+          </div>
+        </div>
+        <p class="key-tip" id="key-tip"></p>
+        <div class="control">
+          <label><input id="published" type="checkbox" checked><span id="toggle-label">Publish this locale</span></label>
+          <button id="reset">Reset example</button>
+        </div>
+      </section>
+    </div>
+    <section class="contract" aria-labelledby="contract-title">
+      <div class="contract-header">
+        <div><p class="eyebrow">Response contract</p><h2 id="contract-title">What reaches the client</h2></div>
+        <div id="size" class="size"></div>
+      </div>
+      <details>
+        <summary>Inspect the public JSON</summary>
+        <pre id="payload"></pre>
+        <a id="api-link" target="_blank" rel="noopener noreferrer" hidden>Open this response in the local API ↗</a>
+      </details>
+      <p class="caption">Compact UTF-8 JSON for one fictional product. The example record includes two translations. No production traffic was measured.</p>
+    </section>
+  </main>
+  <footer class="frame">
+    <span>Independent teaching example · No account or database required</span>
+    <a href="https://github.com/7milton/materico-engineering" target="_blank" rel="noopener noreferrer">Source on GitHub ↗</a>
+  </footer>
+  <script id="fixtures" type="application/json">{{SCENARIOS}}</script>
+  <script>{{SCRIPT}}</script>
+</body>
+</html>
